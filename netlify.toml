@@ -1,0 +1,11 @@
+# ccr.repair Netlify site
+# Static-only. No build step. Redirects live in _redirects (not duplicated here
+# to avoid rule-precedence confusion — one source of truth).
+
+[build]
+  publish = "."
+  # No command — nothing to build.
+
+[build.environment]
+  # Keep Netlify from silently invoking a Node runtime for a plain HTML site.
+  NODE_VERSION = "20"

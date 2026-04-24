@@ -1,0 +1,11 @@
+# CCR Customer Portal — QR redirect rules
+# See ccr-portal-qr-strategy-v0.1.md §3.3 for the canonical spec.
+
+# Asset deep-links from scanned QR codes.
+# The `!` flag forces the redirect even if a static file exists at the same path.
+/a/:id   https://portal.cocomrepairs.com/asset/:id   301!
+
+# Any other path that isn't a real file falls through to the marketing site.
+# No `!` here — index.html at `/` still serves because Netlify prefers static
+# files over non-forced redirects.
+/*       https://www.cocomrepairs.com/               301
